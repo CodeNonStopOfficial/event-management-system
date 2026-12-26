@@ -5,6 +5,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import LoginForm from "../_components/LoginForm";
 import { auth } from "@/app/lib/auth";
+import SkeletonCard from "@/components/shared/Skeleton-Card";
 
 async function LoginContent() {
   const session = await auth.api.getSession({
@@ -20,7 +21,7 @@ async function LoginContent() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div>Loading login page...</div>}>
+    <Suspense fallback={<SkeletonCard/>}>
       <LoginContent />
     </Suspense>
   );

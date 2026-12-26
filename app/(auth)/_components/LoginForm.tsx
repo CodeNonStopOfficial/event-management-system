@@ -1,5 +1,6 @@
 "use client";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { toast } from "@/components/ui/toast";
 import { authClient } from "@/lib/auth-client";
 import { Facebook, Google } from "@/utils/svgl-icons/icons";
@@ -14,11 +15,11 @@ export default function LoginForm() {
     startTransition(async () => {
       await authClient.signIn.social({
         provider: "google",
-        callbackURL: "/",
+        callbackURL: "/onboading",
         fetchOptions: {
           onSuccess: () => {
             toast.add({
-              type: "sucess",
+              type: "success",
               title: "Login Successfully",
             });
           },
@@ -32,33 +33,12 @@ export default function LoginForm() {
       });
     });
   }
-  // function handleLoginWithFacebook() {
-  //   startTransitonFace(async () => {
-  //     await authClient.signIn.social({
-  //       provider: "facebook",
-  //       callbackURL: "/",
-  //       fetchOptions: {
-  //         onSuccess: () => {
-  //           toast.add({
-  //             type: "success",
-  //             title: "Login Successfully",
-  //           });
-  //         },
-  //         onError: () => {
-  //           toast.add({
-  //             type: "error",
-  //             title: "Facebook Login Error...?",
-  //           });
-  //         },
-  //       },
-  //     });
-  //   });
-  // }
+
   function handleLoginWithFacebook() {
   startTransitonFace(async () => {
     await authClient.signIn.social({
       provider: "facebook",
-      callbackURL: "/",
+      callbackURL: "/onboading",
       errorCallbackURL: "/login",
 
       fetchOptions: {
@@ -75,19 +55,19 @@ export default function LoginForm() {
   });
 }
   return (
-    <div className="flex items-center justify-center">
-      <div className="w-full max-w-md space-y-6 rounded-xl border p-8 shadow-lg">
+    <Card className="flex items-center justify-center px-4 py-5">
+      <CardContent className="w-full max-w-md space-y-4">
         <div className="text-center">
           <h1 className="text-2xl font-bold">
             Welcome to <span className="text-red-700">Event</span>Zoon
           </h1>
-          <p className="mt-2 text-sm text-gray-500">
+          <p className="text-sm text-gray-500">
             Welcome back! Please login to your account.
           </p>
         </div>
 
         <div className="flex flex-col gap-4">
-          <Button onClick={handleLoginFn} className="w-full px-4 py-4.5">
+          <Button onClick={handleLoginFn} className="w-full px-4 py-4.5 hover:cursor-pointer">
             {isPending ? (
               <>
                 <Loader className="size-4 animate-spin" />
@@ -96,7 +76,7 @@ export default function LoginForm() {
             ) : (
               <>
                 <Google />
-                <span className="font-light">Continue with Google</span>
+                <span className="text-secondary">Continue with Google</span>
               </>
             )}
           </Button>
@@ -104,7 +84,7 @@ export default function LoginForm() {
           <Button
             onClick={handleLoginWithFacebook}
             variant="outline"
-            className="w-full px-4 py-4.5"
+            className="w-full px-4 py-4.5 hover:cursor-pointer"
           >
             {faceIsPanding ? (
               <>
@@ -126,7 +106,7 @@ export default function LoginForm() {
             Sign up
           </a>
         </p>
-      </div>
-    </div>
+      </CardContent>
+    </Card>
   );
 }
